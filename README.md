@@ -4,8 +4,6 @@ A terminal-based weather chatbot that connects a Groq-powered LangChain chat mod
 
 The project demonstrates how an MCP host/client workflow can discover and call tools exposed by a Python MCP server, while a conversational agent coordinates the interaction with an LLM.
 
-> **Project scope:** This repository documents the terminal chatbot implementation. It does not include the separate AutoGen/Notion exercise or the later experimental SSE/Docker server project from the learning notes.
-
 ## Key capabilities
 
 - Interactive command-line chat experience.
