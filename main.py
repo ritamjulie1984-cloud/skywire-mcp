@@ -1,5 +1,5 @@
 def main():
-    print("Hello from mcpcrashcourse!")
+    print("Hello from skywire-mcp!")
 
 
 if __name__ == "__main__":
