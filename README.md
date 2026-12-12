@@ -1,6 +1,6 @@
 # Skywire MCP Weather Chatbot
 
-A terminal-based weather chatbot that connects a Groq-powered LangChain chat model to a local Model Context Protocol (MCP) weather server using **mcp-use**.
+Terminal chatbot connecting a Groq-powered LangChain agent to a local Python Weather Model Context Protocol (MCP) Server using **mcp-use**. 
 
 The project demonstrates how an MCP host/client workflow can discover and call tools exposed by a Python MCP server, while a conversational agent coordinates the interaction with an LLM.
 
