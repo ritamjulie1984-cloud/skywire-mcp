@@ -73,15 +73,15 @@ In this implementation, `mcp-use` provides the `MCPClient` and `MCPAgent` object
 
 ## 6. Transport and server launch
 
-The notes show the weather server being launched locally through `uv` and validated as a Standard I/O (STDIO) server in MCP Inspector. The launch configuration is maintained in `server/weather.json`.
+The weather server being launched locally through `uv` and validated as a Standard I/O (STDIO) server in MCP Inspector. The launch configuration is maintained in `server/weather.json`.
 
 The configuration may contain a machine-specific project directory. When the repository is cloned to a different location, update that path so the configured command launches the checked-out `server/weather.py` file.
 
 ## 7. Observed test evidence
 
-The learning notes record the following validation steps:
+Record the following validation steps:
 
-- `uv run mcp dev server/weather.py` was used to open the server in MCP Inspector.
+- `uv run server/weather.py` was used to open the server in MCP Inspector.
 - The `get_alerts` capability was checked in MCP Inspector.
 - `uv run server/client.py` was used to launch the interactive chatbot.
 - A weather-alert question for Leavenworth, Washington, was submitted and the agent produced a response using an MCP tool.
