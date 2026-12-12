@@ -68,7 +68,7 @@ The JSON file is the MCP client configuration. It uses `uv` with `--directory .`
 **Run the chatbot from the repository root** (the directory containing `pyproject.toml`). The `.` in the server configuration is resolved from the current working directory:
 
 ```cmd
-cd /d C:\\path\\to\\skywire-mcp
+cd /d C:\path\to\skywire-mcp
 ```
 
 Do not place API credentials in this JSON file.
