@@ -103,15 +103,15 @@ GROQ_API_KEY=replace_with_your_groq_api_key
 
 Save the file. Keep `server/.env` local; it must never be committed to GitHub.
 
-### 3. Check the MCP server configuration
+### 3. Review the MCP server configuration
 
-Open the configuration:
+The committed `server/weather.json` uses `uv` with `--directory .` to launch `server/weather.py`. This avoids a machine-specific absolute path, so you do not need to edit the configuration after cloning.
+
+**Run the chatbot from the repository root** (the folder containing `pyproject.toml`) so the relative directory resolves to the project folder:
 
 ```cmd
-notepad server\weather.json
+cd /d C:\path\to\skywire-mcp
 ```
-
-The configuration tells `mcp-use` how to launch or connect to the weather MCP server. If it contains an absolute `--directory` path from the original development machine, update that value to the absolute path of your local repository folder. The configured command should launch `server/weather.py` through `uv`.
 
 ### 4. Start the chatbot
 
@@ -127,10 +127,10 @@ The terminal chatbot accepts natural-language requests. The documented interacti
 Example request:
 
 ```text
-You: Provide me with weather alerts for Leavenworth in Washington.
+You: Get active weather alerts for California.
 ```
 
-The model decides whether to call an available MCP tool, receives the tool result, and produces a natural-language response.
+The `get_alerts` tool expects a two-letter US state code (for example, `CA` for California). The model can select the appropriate code from a natural-language request, call the MCP tool, and use its result to produce a response.
 
 ## Validate the MCP server independently
 
@@ -170,5 +170,5 @@ See [Development Guide](docs/DEVELOPMENT.md) for additional setup checks and tro
 ## Current limitations
 
 - The application is a local terminal chatbot; a hosted web interface is not part of this repository's documented scope.
-- The MCP server configuration may require a machine-specific path adjustment after cloning.
+- The MCP server configuration uses `--directory .`; run the chatbot from the repository root so the relative path resolves correctly.
 - Docker packaging and the separate SSE/HTTP transport experiment are not included in this repository's current project scope.
