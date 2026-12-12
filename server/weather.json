@@ -1,0 +1,13 @@
+{
+    "mcpServers": {
+      "weather": {
+        "command": "uv",
+        "args": [
+          "--directory",
+          "C:\\Users\\Brooklyn\\OneDrive\\Desktop\\mcpcode\\mcpcrashcourse",
+          "run",
+          "server/weather.py"
+        ]
+      }
+   }
+}
