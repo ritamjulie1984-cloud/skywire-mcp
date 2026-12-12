@@ -4,20 +4,23 @@ Uses Groq's gpt-oss-120b via mcp_use to call tools on an MCP weather server.
 """
 
 import asyncio
+import os
+from pathlib import Path
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from mcp_use import MCPAgent, MCPClient
-import os
 
 async def run_memory_chat():
     """Run an interactive chat using MCPAgent's built-in conversation memory.
 
     Commands: 'exit' or 'quit' ends the chat; 'clear' resets the history.
     """
-    load_dotenv()
-    os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
+    server_dir = Path(__file__).resolve().parent    
+    load_dotenv(dotenv_path=server_dir / ".env")
+    if not os.getenv("GROQ_API_KEY"):
+        raise RuntimeError("GROQ_API_KEY not found in server/.env")
 
-    config_file = "server/weather.json"
+    config_file = str(server_dir / "weather.json")
 
     client = MCPClient.from_config_file(config_file)
     llm = ChatGroq(model="openai/gpt-oss-120b")
