@@ -63,9 +63,13 @@ Open:
 notepad server\weather.json
 ```
 
-The JSON file is the MCP client configuration. The documented configuration uses `uv` to launch `server/weather.py`.
+The JSON file is the MCP client configuration. It uses `uv` with `--directory .` to launch `server/weather.py`. The relative directory avoids a machine-specific absolute path, so you do not need to edit this file after cloning.
 
-If the configuration's `--directory` argument contains the original developer machine's absolute path, replace it with the absolute path to your current local repository root. Keep the configured server script path aligned with `server/weather.py`.
+**Run the chatbot from the repository root** (the directory containing `pyproject.toml`). The `.` in the server configuration is resolved from the current working directory:
+
+```cmd
+cd /d C:\\path\\to\\skywire-mcp
+```
 
 Do not place API credentials in this JSON file.
 
@@ -87,7 +91,7 @@ Use natural language to ask weather questions. The documented client accepts:
 Example:
 
 ```text
-You: Provide me with weather alerts for Leavenworth in Washington.
+You: Get active weather alerts for California.
 ```
 
 The agent may call an MCP weather tool and use its result to formulate the response.
@@ -120,7 +124,7 @@ Install `uv` using the official installation instructions, then close and reopen
 ### The MCP server does not start
 
 - Confirm that `server/weather.py` exists.
-- Open `server/weather.json` and check the `uv` command, script path, and any absolute project directory.
+- Run the chatbot from the repository root and confirm that `server/weather.json` uses `--directory` with `.` and launches `server/weather.py` through `uv`.
 - Run the Inspector command to isolate server startup issues.
 
 ### The agent cannot discover or call weather capabilities
